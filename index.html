@@ -1,0 +1,659 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+<meta name="theme-color" content="#F2F2F7" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#000000" media="(prefers-color-scheme: dark)">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="referrer" content="no-referrer-when-downgrade">
+<title>磨耳朵 · 雅思7.0</title>
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="icon-180.png">
+<link rel="icon" href="icon-192.png">
+<meta name="apple-mobile-web-app-title" content="磨耳朵">
+<style>
+:root{
+ --bg:#F2F2F7;--card:#FFFFFF;--fill:rgba(118,118,128,.12);--fill2:rgba(118,118,128,.20);
+ --label:#000000;--sec:rgba(60,60,67,.60);--ter:rgba(60,60,67,.30);--sep:rgba(60,60,67,.18);
+ --tint:#007AFF;--tintbg:rgba(0,122,255,.10);--green:#34C759;--orange:#FF9500;--red:#FF3B30;--indigo:#5856D6;
+ --bar:rgba(249,249,249,.86);--hl:rgba(0,122,255,.10);
+ --r:14px;--font:-apple-system,BlinkMacSystemFont,"SF Pro Text","SF Pro Display","PingFang SC","Helvetica Neue","Noto Sans SC","Microsoft YaHei",sans-serif}
+@media (prefers-color-scheme:dark){:root{
+ --bg:#000000;--card:#1C1C1E;--fill:rgba(118,118,128,.24);--fill2:rgba(118,118,128,.32);
+ --label:#FFFFFF;--sec:rgba(235,235,245,.60);--ter:rgba(235,235,245,.30);--sep:rgba(84,84,88,.65);
+ --tint:#0A84FF;--tintbg:rgba(10,132,255,.18);--green:#30D158;--orange:#FF9F0A;--red:#FF453A;--indigo:#5E5CE6;
+ --bar:rgba(22,22,24,.86);--hl:rgba(10,132,255,.22)}}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;background:var(--bg);color:var(--label);font-family:var(--font);-webkit-font-smoothing:antialiased;overscroll-behavior:none}
+body{padding:env(safe-area-inset-top) 0 calc(58px + env(safe-area-inset-bottom))}
+button{font:inherit;color:inherit;border:0;background:none;cursor:pointer;padding:0}
+a{color:var(--tint);text-decoration:none}
+svg{display:block}
+.page{display:none;max-width:600px;margin:0 auto;padding:0 16px 24px}
+.page.on{display:block}
+.lt{font-size:34px;font-weight:700;letter-spacing:.37px;margin:10px 0 2px;line-height:1.2}
+.sub{color:var(--sec);font-size:13px;line-height:1.45}
+.sh{font-size:13px;color:var(--sec);text-transform:uppercase;margin:24px 16px 7px;letter-spacing:-.08px}
+.sf{font-size:13px;color:var(--sec);margin:7px 16px 0;line-height:1.45}
+.group{background:var(--card);border-radius:var(--r);overflow:hidden}
+.cell{display:flex;align-items:center;gap:12px;min-height:44px;padding:11px 16px;position:relative;width:100%;text-align:left;font-size:17px}
+.cell+.cell:before{content:"";position:absolute;top:0;left:16px;right:0;height:.5px;background:var(--sep)}
+.cell .m{flex:1;min-width:0}
+.cell .m .t{font-size:17px;line-height:1.3;overflow:hidden;text-overflow:ellipsis;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;word-break:break-word}
+.cell .m .s{font-size:13px;color:var(--sec);margin-top:2px;line-height:1.35}
+.cell .chk{color:var(--tint);font-size:17px;font-weight:600}
+.cell .chev{color:var(--ter);font-size:20px}
+.cell.cur .t{color:var(--tint);font-weight:600}
+.badge{display:inline-block;font-size:11px;font-weight:600;padding:2px 7px;border-radius:999px;background:var(--fill);color:var(--sec);vertical-align:1px}
+.badge.g{background:rgba(52,199,89,.16);color:var(--green)}
+.badge.b{background:var(--tintbg);color:var(--tint)}
+.badge.o{background:rgba(255,149,0,.16);color:var(--orange)}
+/* segmented control */
+.seg{display:flex;background:var(--fill);border-radius:9px;padding:2px;gap:2px}
+.seg button{flex:1;height:30px;border-radius:7px;font-size:13px;font-weight:500;color:var(--label)}
+.seg button.on{background:var(--card);box-shadow:0 3px 8px rgba(0,0,0,.12),0 3px 1px rgba(0,0,0,.04);font-weight:600}
+@media (prefers-color-scheme:dark){.seg button.on{background:#636366}}
+/* ---------- 播放页 ---------- */
+#p-play.on{display:flex;flex-direction:column;height:calc(100dvh - 58px - env(safe-area-inset-bottom) - env(safe-area-inset-top));padding-bottom:0}
+.player{background:var(--card);border-radius:20px;padding:16px 16px 14px;margin-top:8px;flex:none}
+.np-top{display:flex;gap:12px;align-items:center}
+.art{width:56px;height:56px;border-radius:12px;flex:none;display:flex;align-items:center;justify-content:center;color:#fff;font-weight:700;font-size:20px;background:linear-gradient(135deg,#5856D6,#007AFF)}
+.np-top .m{flex:1;min-width:0}
+.np-src{font-size:13px;color:var(--sec);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.np-tt{font-size:17px;font-weight:600;line-height:1.3;margin-top:2px;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;word-break:break-word}
+.np-meta{margin-top:4px;display:flex;gap:6px;flex-wrap:wrap}
+.scrub{height:26px;margin-top:10px;position:relative;touch-action:none;cursor:pointer}
+.scrub:before{content:"";position:absolute;left:0;right:0;top:11px;height:4px;background:var(--fill2);border-radius:4px}
+.scrub i{position:absolute;left:0;top:11px;height:4px;background:var(--label);opacity:.75;border-radius:4px;width:0}
+.scrub b{position:absolute;top:6px;width:14px;height:14px;margin-left:-7px;border-radius:50%;background:var(--card);box-shadow:0 1px 4px rgba(0,0,0,.3);left:0}
+.times{display:flex;justify-content:space-between;font-size:11px;color:var(--sec);font-variant-numeric:tabular-nums;margin-top:-2px}
+.ctl{display:flex;align-items:center;justify-content:space-between;margin-top:6px;padding:0 4px}
+.ib{width:52px;height:52px;border-radius:50%;display:flex;align-items:center;justify-content:center;color:var(--label)}
+.ib:active{background:var(--fill)}
+.ib svg{width:30px;height:30px;fill:currentColor}
+.ib.sm svg{width:26px;height:26px}
+.pp{width:68px;height:68px;border-radius:50%;background:var(--label);color:var(--card);display:flex;align-items:center;justify-content:center}
+.pp svg{width:30px;height:30px;fill:currentColor}
+.pp:active{opacity:.75}
+.tools{display:flex;justify-content:space-between;gap:8px;margin-top:8px}
+.pill{height:32px;padding:0 12px;border-radius:999px;background:var(--fill);font-size:13px;font-weight:600;display:inline-flex;align-items:center;gap:5px;color:var(--label)}
+.pill.on{background:var(--tintbg);color:var(--tint)}
+.pill svg{width:15px;height:15px;fill:currentColor}
+.resume{margin-top:10px;font-size:13px;color:var(--tint);background:var(--tintbg);border-radius:10px;padding:8px 12px;display:none}
+.segw{margin:12px 0 8px;flex:none}
+#paneWrap{position:relative;flex:1;min-height:0;overflow:auto;-webkit-overflow-scrolling:touch;padding-bottom:16px;border-radius:var(--r)}
+.txn{font-size:13px;color:var(--sec);line-height:1.5;padding:2px 4px 10px}
+.txn b{color:var(--label);font-weight:600}
+.txcard{background:var(--card);border-radius:var(--r);padding:14px 16px}
+.txp{font-size:17px;line-height:1.6;margin:0 0 12px;word-break:break-word}
+.txp:last-child{margin-bottom:0}
+.cue{display:block;width:100%;text-align:left;font-size:17px;line-height:1.55;padding:7px 10px;margin:0 -10px;border-radius:10px;color:var(--sec);width:calc(100% + 20px)}
+.cue i{font-style:normal;font-size:11px;color:var(--ter);margin-right:6px;font-variant-numeric:tabular-nums}
+.cue b{font-weight:600}
+.cue.on{color:var(--label);background:var(--hl)}
+.follow{position:sticky;bottom:6px;margin:10px auto 0;display:none;height:34px;padding:0 14px;border-radius:999px;background:var(--tint);color:#fff;font-size:13px;font-weight:600;box-shadow:0 4px 14px rgba(0,0,0,.18)}
+.lks{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+.lk{font-size:15px;padding:8px 14px;border-radius:999px;background:var(--fill);color:var(--tint);display:inline-flex;align-items:center;gap:4px;font-weight:500}
+.lk.pri{background:var(--tint);color:#fff}
+.lk.cn{color:var(--green)}
+.qrow .n{width:22px;text-align:center;color:var(--sec);font-size:15px;font-variant-numeric:tabular-nums;flex:none}
+.qrow .x{width:30px;height:30px;border-radius:50%;color:var(--ter);font-size:15px;flex:none;display:flex;align-items:center;justify-content:center}
+.btnrow{display:flex;gap:10px;margin-top:12px}
+.btn{flex:1;height:44px;border-radius:12px;background:var(--card);color:var(--tint);font-size:17px;font-weight:500}
+.btn.pri{background:var(--tint);color:#fff}
+/* ---------- 资源库 ---------- */
+.search{display:flex;align-items:center;gap:6px;height:36px;border-radius:10px;background:var(--fill);padding:0 8px;margin:8px 0 10px;color:var(--sec)}
+.search input{flex:1;border:0;background:none;outline:none;font:inherit;font-size:17px;color:var(--label);min-width:0}
+.search svg{width:16px;height:16px;fill:currentColor}
+.chips{display:flex;gap:8px;overflow-x:auto;scrollbar-width:none;padding-bottom:2px;margin:0 -16px;padding-left:16px;padding-right:16px}
+.chips::-webkit-scrollbar{display:none}
+.chip{flex:none;height:32px;padding:0 14px;border-radius:999px;background:var(--card);color:var(--label);font-size:15px}
+.chip.on{background:var(--tint);color:#fff;font-weight:600}
+.res{background:var(--card);border-radius:var(--r);padding:14px 16px;margin-bottom:12px}
+.res h3{margin:0;font-size:17px;font-weight:600;line-height:1.3}
+.res .en{font-size:13px;color:var(--sec);margin-top:2px}
+.tags{display:flex;gap:6px;flex-wrap:wrap;margin:8px 0 4px}
+.res p{margin:6px 0;font-size:15px;line-height:1.5}
+.res .how{font-size:13px;color:var(--sec);line-height:1.5;margin-top:4px}
+.res .st{font-size:13px;margin-top:8px;color:var(--sec)}
+.res .st.ok{color:var(--green)}
+.res .st.bad{color:var(--red)}
+.res .acts{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
+.res .acts button{height:34px;padding:0 14px;border-radius:999px;font-size:15px;font-weight:600;background:var(--fill);color:var(--tint)}
+.res .acts button.pri{background:var(--tint);color:#fff}
+.grp{font-size:12px;color:var(--sec);margin:12px 0 0}
+.eplist{margin:10px -16px 0;border-top:.5px solid var(--sep);max-height:360px;overflow:auto}
+.eplist .cell{font-size:15px}
+.eplist .cell .t{font-size:15px}
+/* ---------- 记录 ---------- */
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:12px}
+.stats div{background:var(--card);border-radius:var(--r);padding:12px}
+.stats b{display:block;font-size:24px;font-weight:700;font-variant-numeric:tabular-nums}
+.stats span{font-size:12px;color:var(--sec)}
+.prog{height:3px;border-radius:3px;background:var(--fill2);margin-top:6px;overflow:hidden}
+.prog i{display:block;height:100%;background:var(--tint)}
+.empty{text-align:center;color:var(--sec);font-size:15px;padding:30px 16px;line-height:1.6}
+/* ---------- tab bar ---------- */
+.tabs{position:fixed;left:0;right:0;bottom:0;background:var(--bar);-webkit-backdrop-filter:saturate(180%) blur(20px);backdrop-filter:saturate(180%) blur(20px);border-top:.5px solid var(--sep);display:flex;padding-bottom:env(safe-area-inset-bottom);z-index:10}
+.tabs button{flex:1;height:58px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;font-size:10px;font-weight:500;color:#999}
+.tabs button svg{width:26px;height:26px;fill:currentColor}
+.tabs button.on{color:var(--tint)}
+#toast{position:fixed;left:50%;bottom:calc(78px + env(safe-area-inset-bottom));transform:translateX(-50%);background:rgba(30,30,30,.88);-webkit-backdrop-filter:blur(20px);backdrop-filter:blur(20px);color:#fff;padding:10px 16px;border-radius:14px;font-size:15px;z-index:30;display:none;max-width:86%;text-align:center;line-height:1.45}
+.wm{position:fixed;right:8px;bottom:calc(62px + env(safe-area-inset-bottom));font-size:10px;color:var(--label);opacity:.10;pointer-events:none;z-index:11}
+details.cell{display:block}
+details.cell summary{list-style:none;display:flex;justify-content:space-between;align-items:center}
+details.cell summary::-webkit-details-marker{display:none}
+details.cell p{font-size:15px;color:var(--sec);line-height:1.6;margin:8px 0 0}
+.danger{color:var(--red)}
+.banner{margin-top:12px;background:rgba(255,149,0,.14);color:var(--label);border-radius:12px;padding:10px 12px;font-size:13px;line-height:1.5;display:flex;align-items:center;gap:10px}
+.banner .m{flex:1}
+.banner button{flex:none;height:30px;padding:0 12px;border-radius:999px;background:var(--orange);color:#fff;font-weight:600;font-size:13px}
+</style>
+</head>
+<body>
+
+<section class="page on" id="p-play">
+  <div class="player">
+    <div class="np-top">
+      <div class="art" id="art">耳</div>
+      <div class="m"><div class="np-src" id="npSrc">—</div><div class="np-tt" id="npTitle">点播放开始</div><div class="np-meta" id="npMeta"></div></div>
+    </div>
+    <div class="scrub" id="bar"><i id="barI"></i><b id="barK"></b></div>
+    <div class="times"><span id="tCur">0:00</span><span id="tDur">0:00</span></div>
+    <div class="ctl">
+      <button class="ib sm" onclick="seek(-10)" aria-label="后退10秒"><svg viewBox="0 0 24 24"><path d="M12 5V2L7 6l5 4V7a6 6 0 1 1-6 6H4a8 8 0 1 0 8-8z"/><text x="12" y="16" font-size="7" text-anchor="middle" font-family="-apple-system,sans-serif" font-weight="700">10</text></svg></button>
+      <button class="ib" onclick="prev()" aria-label="上一条"><svg viewBox="0 0 24 24"><path d="M6 6h2v12H6zm3.5 6 8.5 6V6z"/></svg></button>
+      <button class="pp" id="playBtn" onclick="toggle()" aria-label="播放/暂停"></button>
+      <button class="ib" onclick="next()" aria-label="下一条"><svg viewBox="0 0 24 24"><path d="M6 18l8.5-6L6 6v12zM16 6v12h2V6h-2z"/></svg></button>
+      <button class="ib sm" onclick="seek(15)" aria-label="前进15秒"><svg viewBox="0 0 24 24"><path d="M12 5V2l5 4-5 4V7a6 6 0 1 0 6 6h2a8 8 0 1 1-8-8z"/><text x="12" y="16" font-size="7" text-anchor="middle" font-family="-apple-system,sans-serif" font-weight="700">15</text></svg></button>
+    </div>
+    <div class="tools">
+      <button class="pill" onclick="cycleRate()"><span id="rateB">1.0</span>×</button>
+      <button class="pill" id="repBtn" onclick="toggleRepeat()"><svg viewBox="0 0 24 24"><path d="M7 7h10v3l4-4-4-4v3H5v6h2V7zm10 10H7v-3l-4 4 4 4v-3h12v-6h-2v4z"/></svg>单集循环</button>
+      <button class="pill" onclick="go('lib')"><svg viewBox="0 0 24 24"><path d="M4 6h2v12H4zm4 0h2v12H8zm4.5.3 1.9-.6 3.9 11.4-1.9.7z"/></svg>换节目</button>
+    </div>
+    <div class="resume" id="resume"></div>
+  </div>
+  <div class="segw"><div class="seg" id="paneSeg"><button class="on" data-v="tx" onclick="setPane('tx')">原文 / 字幕</button><button data-v="q" onclick="setPane('q')">播放列表</button></div></div>
+  <div id="paneWrap">
+    <div id="paneTx"><div id="txBody"></div><button class="follow" id="followBtn" onclick="refollow()">回到当前句</button></div>
+    <div id="paneQ" style="display:none">
+      <div class="group" id="queue"></div>
+      <div class="btnrow"><button class="btn" onclick="reshuffle()">换一批</button><button class="btn" onclick="go('lib')">去资源库挑</button></div>
+      <div class="sf" id="loadNote" style="margin:10px 4px 0"></div>
+    </div>
+  </div>
+</section>
+
+<section class="page" id="p-lib">
+  <div class="lt">资源库</div>
+  <div class="sub" id="libSub"></div>
+  <label class="search"><svg viewBox="0 0 24 24"><path d="M10 3a7 7 0 0 1 5.6 11.2l5.1 5.1-1.4 1.4-5.1-5.1A7 7 0 1 1 10 3zm0 2a5 5 0 1 0 0 10 5 5 0 0 0 0-10z"/></svg><input id="q" type="search" placeholder="搜索：雅思、BBC、故事、新西兰…" oninput="renderLib()"></label>
+  <div class="chips" id="fType"></div>
+  <div class="chips" id="fLv" style="margin-top:8px"></div>
+  <div id="lib" style="margin-top:14px"></div>
+</section>
+
+<section class="page" id="p-rec">
+  <div class="lt">收听记录</div>
+  <div class="stats">
+    <div><b id="sToday">0</b><span>今天（分钟）</span></div>
+    <div><b id="sTotal">0</b><span>累计（小时）</span></div>
+    <div><b id="sEp">0</b><span>听完（遍）</span></div>
+  </div>
+  <div class="seg" id="recSeg" style="margin-top:16px"><button class="on" data-v="recent" onclick="setRec('recent')">最近</button><button data-v="most" onclick="setRec('most')">听得最多</button><button data-v="show" onclick="setRec('show')">按节目</button></div>
+  <div id="bkBanner"></div>
+  <div id="recList" style="margin-top:12px"></div>
+</section>
+
+<section class="page" id="p-me">
+  <div class="lt">设置</div>
+  <div class="sh">我现在的水平</div>
+  <div class="group" id="lvList"></div>
+  <div class="sf">选一个“听着稍微有点吃力”的档。连续两周觉得轻松，就往上调一档。</div>
+  <div class="sh">音源</div>
+  <div class="group" id="srcList"></div>
+  <div class="sf">没开加速器时选“只用国内”，播放列表里只放喜马拉雅上能直连的节目。</div>
+  <div class="sh">节目更新</div>
+  <div class="group"><button class="cell" onclick="refreshAll(true)"><div class="m"><div class="t" style="color:var(--tint)">现在更新全部节目</div></div></button></div>
+  <div class="sf" id="updInfo">打开程序时会自动拉取各节目的最新单集（每 12 小时一次）。</div>
+  <div class="sh">使用说明</div>
+  <div class="group">
+    <details class="cell"><summary><span>怎么接着上次听</span><span class="chev">›</span></summary><p>每一条都会记住听到哪一秒。关掉页面、锁屏、过几天再打开，点播放就从上次停的地方继续，播放列表也原样保留。</p></details>
+    <details class="cell"><summary><span>原文和字幕</span><span class="chev">›</span></summary><p>播放页下半部分就是原文。有同步字幕的节目会跟着声音高亮、自动滚动，点一句就跳到那里；你手动往上翻时会暂停跟随，点“回到当前句”恢复。其他节目显示文稿或简介，并给出官网原文链接。</p></details>
+    <details class="cell"><summary><span>听过几遍怎么算</span><span class="chev">›</span></summary><p>一条听到 90% 以上算听完一遍。“记录”里能看到每条听过几遍、上次什么时候听、听到哪儿了，点一下可以再听。</p></details>
+    <details class="cell"><summary><span>锁屏和耳机</span><span class="chev">›</span></summary><p>锁屏、切到别的 App 都会继续播放；蓝牙耳机、车机的上一首、下一首、暂停键可以直接控制。某一条打不开会自动跳到下一条。</p></details>
+  </div>
+  <div class="sh">收听记录备份</div>
+  <div class="group">
+    <button class="cell" onclick="exportRec()"><div class="m"><div class="t" style="color:var(--tint)">导出记录到文件</div><div class="s" id="bkInfo"></div></div></button>
+    <button class="cell" onclick="$('impFile').click()"><div class="m"><div class="t" style="color:var(--tint)">从文件导入记录</div><div class="s">换手机、换浏览器后用，会和现有记录合并</div></div></button>
+  </div>
+  <input type="file" id="impFile" accept=".json,application/json,text/plain" style="display:none" onchange="importRec(this)">
+  <div class="sf">记录平时存在这台手机的浏览器里，网页没法自己写文件，所以要手动导出一份。导出的文件叫“moerduo-records-日期.json”，一般在手机的“下载”文件夹，把它移到放 磨耳朵.html 的文件夹里就行。迁移时整个文件夹拷走，在新设备上点“从文件导入记录”。</div>
+  <div class="sh">数据</div>
+  <div class="group"><button class="cell" onclick="resetAll()"><div class="m"><div class="t danger">清空收听记录</div></div></button></div>
+</section>
+
+<nav class="tabs">
+  <button class="on" data-p="play" onclick="go('play')"><svg viewBox="0 0 24 24"><path d="M12 3a9 9 0 0 0-9 9v6a3 3 0 0 0 3 3h2v-8H5v-1a7 7 0 0 1 14 0v1h-3v8h2a3 3 0 0 0 3-3v-6a9 9 0 0 0-9-9z"/></svg>正在听</button>
+  <button data-p="lib" onclick="go('lib')"><svg viewBox="0 0 24 24"><path d="M3 4h4v16H3zm5 0h4v16H8zm5.3 1.2 3.9-1 4.1 15.5-3.9 1z"/></svg>资源库</button>
+  <button data-p="rec" onclick="go('rec')"><svg viewBox="0 0 24 24"><path d="M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20zm1 10.4 3.6 2.1-1 1.7L11 13V6h2z"/></svg>记录</button>
+  <button data-p="me" onclick="go('me')"><svg viewBox="0 0 24 24"><path d="M19.4 13a7.6 7.6 0 0 0 0-2l2.1-1.6-2-3.5-2.5 1a7.5 7.5 0 0 0-1.7-1L15 3h-4l-.4 2.9a7.5 7.5 0 0 0-1.7 1l-2.5-1-2 3.5L6.6 11a7.6 7.6 0 0 0 0 2l-2.1 1.6 2 3.5 2.5-1c.5.4 1.1.7 1.7 1L11 21h4l.4-2.9c.6-.3 1.2-.6 1.7-1l2.5 1 2-3.5zM13 15.5a3.5 3.5 0 1 1 0-7 3.5 3.5 0 0 1 0 7z" transform="translate(-1 0)"/></svg>设置</button>
+</nav>
+<div id="toast"></div>
+<div class="wm">仅供个人学习 · 请勿转发</div>
+<audio id="au" preload="metadata"></audio>
+
+<script src="data.js"></script>
+<script>
+if(typeof RES==="undefined"||!Array.isArray(RES)){document.body.innerHTML='<div style="padding:40px 24px;font:17px/1.6 -apple-system,sans-serif;text-align:center"><div style="font-size:48px">📂</div><b>没找到资源数据文件</b><br>节目数据没加载出来，检查一下网络后刷新页面。</div>';throw new Error("no data file")}
+/* ================= 状态 ================= */
+const K='moerduo_v2',FC='moerduo_feed_';
+let S={lv:1,src:'all',rate:1,repeat:0,pos:{},done:{},log:{},total:0,queue:[],qi:0,plays:{},pane:'tx'};
+try{Object.assign(S,JSON.parse(localStorage.getItem(K)||'{}'))}catch(e){}
+if(!Array.isArray(S.queue))S.queue=[];if(!S.plays||typeof S.plays!=='object')S.plays={};delete S.commute;delete S.voice;delete S.qDate;
+const save=()=>{try{localStorage.setItem(K,JSON.stringify(S))}catch(e){}};
+const today=()=>{const d=new Date();return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')};
+const R=id=>RES.find(r=>r.id===id);
+const $=id=>document.getElementById(id);
+const fmt=s=>{s=Math.max(0,Math.floor(s||0));const h=Math.floor(s/3600),m=Math.floor(s%3600/60),x=s%60;return (h?h+':'+String(m).padStart(2,'0'):m)+':'+String(x).padStart(2,'0')};
+const hash=s=>{let h=5381;for(let i=0;i<s.length;i++)h=(h*33^s.charCodeAt(i))>>>0;return h.toString(36)};
+const key=(rid,u)=>rid+'|'+hash(u);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+function toast(t,ms){const e=$('toast');e.textContent=t;e.style.display='block';clearTimeout(toast.t);toast.t=setTimeout(()=>e.style.display='none',ms||2400)}
+const playable=r=>!!(r.feed||r.eps);
+const isCN=r=>!!(r.feed&&r.feed.cn);
+
+/* ================= 节目加载（RSS） ================= */
+RES.forEach(r=>{
+  if(r.eps){r.list=r.eps.map(e=>({t:e[0],u:e[1],d:e[2]}));if(!r.seq)r.list=r.list;r.st='ok'}
+  else if(r.feed){r.list=[];r.st='wait';try{const c=JSON.parse(localStorage.getItem(FC+r.id)||'null');if(c&&c.l){r.list=c.l;r.ts=c.ts;r.st='ok'}}catch(e){}}
+});
+function parseDur(s){if(!s)return 0;s=s.trim();if(/^\d+(\.\d+)?$/.test(s))return Math.round(+s);return s.split(':').reduce((a,b)=>a*60+(+b||0),0)}
+const FD={};
+function feedMap(d,keep){const m={};d.querySelectorAll('item').forEach(it=>{const u=(it.querySelector('enclosure')?.getAttribute('url')||'').trim();if(!u||(keep&&!keep.has(u)))return;
+  m[u]=it.getElementsByTagName('content:encoded')[0]?.textContent||it.querySelector('description')?.textContent||it.getElementsByTagName('itunes:summary')[0]?.textContent||''});return m}
+async function fetchFeed(r){
+  const ctl=new AbortController();const tm=setTimeout(()=>ctl.abort(),25000);
+  try{
+    const res=await fetch(r.feed.u,{signal:ctl.signal,cache:'no-store'});
+    if(!res.ok)throw new Error('http '+res.status);
+    const txt=await res.text();
+    const d=new DOMParser().parseFromString(txt,'text/xml');
+    let items=[...d.querySelectorAll('item')].map((it,i)=>{const en=it.querySelector('enclosure');if(!en)return null;
+      const u=(en.getAttribute('url')||'').trim();if(!u)return null;
+      const t=(it.querySelector('title')?.textContent||'').trim().replace(/\s+/g,' ');
+      const dt=Date.parse(it.querySelector('pubDate')?.textContent||'')||0;
+      const vt=[...it.getElementsByTagName('podcast:transcript')].find(x=>/vtt|srt/i.test(x.getAttribute('type')||''));
+      return {t,u,d:parseDur(it.getElementsByTagName('itunes:duration')[0]?.textContent),dt,i,l:(it.querySelector('link')?.textContent||'').trim(),vt:vt?vt.getAttribute('url'):''}}).filter(Boolean);
+    items=items.filter(x=>!/black friday|sale is live|trailer|announcement|giveaway/i.test(x.t));
+    if(!items.length)throw new Error('empty');
+    if(r.feed.ord==='seq'){items.sort((a,b)=>(a.dt-b.dt)||(a.i-b.i));items=items.slice(0,400)}
+    else{items.sort((a,b)=>(b.dt-a.dt)||(a.i-b.i));items=items.slice(0,120)}
+    r.list=items.map(x=>{const o={t:x.t,u:x.u,d:x.d};if(x.l&&!/ads\.txt/.test(x.l))o.l=x.l;if(x.vt)o.vt=x.vt;return o});r.ts=Date.now();r.st='ok';
+    FD[r.id]=feedMap(d,new Set(r.list.map(x=>x.u)));
+    try{localStorage.setItem(FC+r.id,JSON.stringify({ts:r.ts,l:r.list}))}catch(e){}
+  }catch(e){if(!r.list.length)r.st='fail'}
+  finally{clearTimeout(tm)}
+}
+let refreshing=false,pendingForce=false,userStarted=false;
+async function refreshAll(force){
+  if(refreshing){if(force){pendingForce=true;toast('正在更新中，完成后会再全部更新一遍')}return}
+  refreshing=true;
+  const todo=RES.filter(r=>r.feed&&(force||!r.ts||Date.now()-r.ts>12*3600e3));
+  todo.sort((a,b)=>isCN(b)-isCN(a));
+  todo.forEach(r=>{if(!r.list.length)r.st='loading'});
+  renderLoadNote();if(force)toast('开始更新 '+todo.length+' 个节目…');
+  let i=0;
+  const worker=async()=>{while(i<todo.length){const r=todo[i++];await fetchFeed(r);renderLoadNote();if(curPage==='lib')renderLibSoon();
+    if(!userStarted&&!S.queue.length){buildQueue();autoQ=true;renderQueue();showCur()}}};
+  await Promise.all([1,2,3,4,5].map(worker));
+  refreshing=false;renderLoadNote();renderLib();
+  if(!userStarted&&(!S.queue.length||autoQ)){buildQueue();renderQueue();showCur()}
+  if(pendingForce){pendingForce=false;setTimeout(()=>refreshAll(true),300)}
+  if(force){const ok=todo.filter(r=>r.st==='ok').length;toast(`更新完成：${ok}/${todo.length} 个节目可用`)}
+}
+function renderLoadNote(){
+  const fs=RES.filter(r=>r.feed),ok=fs.filter(r=>r.st==='ok').length,ld=fs.filter(r=>r.st==='loading').length,bad=fs.filter(r=>r.st==='fail');
+  const n=RES.filter(r=>playable(r)&&r.list.length).length;
+  let s=`App 内可直接连播的节目：<b>${n}</b> 个（国内直连 ${RES.filter(r=>isCN(r)&&r.list.length).length} 个）。`;
+  if(ld)s+=` 正在加载 ${ld} 个…`;
+  if(bad.length)s+=` ${bad.length} 个暂时加载不了（${bad.every(isCN)?'网络不稳':bad.some(r=>!isCN(r))&&!bad.some(isCN)?'多半是没开加速器':'检查网络或加速器'}），不影响其他节目。`;
+  s+='<br>锁屏也会继续播；耳机/车机的上一首、下一首、暂停键可用。某条打不开会自动跳过。';
+  $('loadNote').innerHTML=s;
+  const ts=Math.max(0,...fs.map(r=>r.ts||0));$('updInfo').textContent='打开程序时会自动拉取各节目的最新单集（每 12 小时一次）。'+(ts?'上次更新：'+new Date(ts).toLocaleString('zh-CN',{month:'numeric',day:'numeric',hour:'2-digit',minute:'2-digit'}):'');
+}
+
+const TXTAG={sync:['g','同步字幕'],full:['g','App内文稿'],part:['b','部分原文'],page:['b','官网有文稿'],paid:['o','文稿要会员'],none:['','暂无文稿']};
+const txKind=r=>r&&playable(r)?((TXI[r.id]||[])[0]||'none'):'';
+const BING=t=>'https://cn.bing.com/search?q='+encodeURIComponent('"'+t+'" transcript');
+function htmlText(h){if(!h)return '';try{const d=new DOMParser().parseFromString('<div>'+h.replace(/<br\s*\/?>/gi,'\n').replace(/<\/(p|div|li|h\d|tr)>/gi,'\n')+'</div>','text/html');
+  let t=(d.body.textContent||'').replace(/\r/g,'').replace(/[ \t ⁠​]+/g,' ');
+  return t.split('\n').map(x=>x.trim()).filter(x=>x&&!/ad choices|adchoices|podcastchoices|Hosted on Acast|acast\.com\/privacy/i.test(x)).join('\n')}catch(e){return ''}}
+function txLinkFrom(h){if(!h)return '';
+  const ok=u=>/^https?:\/\//i.test(u)&&!/podcastchoices|adchoices|mailto:|\/send\/|newsletter|followus|\.(mp3|m4a|mp4)(\?|$)/i.test(u);
+  let m;const r1=/(transcript|full text)[\s\S]{0,260}?<a[^>]+href=\s*["']([^"']+)["']/ig;while((m=r1.exec(h))){const u=m[2].trim();if(ok(u))return u}
+  const r2=/<a[^>]+href=\s*["']([^"']+)["'][^>]*>((?:(?!<\/a>)[\s\S]){0,300}?)(transcript)/ig;while((m=r2.exec(h))){if(ok(m[1].trim()))return m[1].trim()}
+  const r3=/href=\s*["']([^"']*(learningenglish\/[^"']*features\/[^"']*\d[^"']*|\.pdf))["']/i;m=h.match(r3);if(m&&ok(m[1]))return m[1].trim();
+  return ''}
+async function feedDesc(r,u){
+  if(FD[r.id]&&u in FD[r.id])return FD[r.id][u];
+  const ctl=new AbortController();const tm=setTimeout(()=>ctl.abort(),20000);
+  try{const res=await fetch(r.feed.u,{signal:ctl.signal,cache:'no-store'});const d=new DOMParser().parseFromString(await res.text(),'text/xml');
+    FD[r.id]=Object.assign(FD[r.id]||{},feedMap(d,new Set([...r.list.map(x=>x.u),u])));
+    {const it=[...d.querySelectorAll('item')].find(i=>(i.querySelector('enclosure')?.getAttribute('url')||'').trim()===u);const e=r.list.find(x=>x.u===u);
+      if(it&&e){const l=(it.querySelector('link')?.textContent||'').trim();if(l&&!e.l)e.l=l;
+      const vt=[...it.getElementsByTagName('podcast:transcript')].find(x=>/vtt/i.test(x.getAttribute('type')||''));if(vt)e.vt=vt.getAttribute('url')}}
+    return FD[r.id][u]||''}
+  catch(e){return null}finally{clearTimeout(tm)}}
+function voaPath(t){const n=s=>s.toLowerCase().replace(/[’']/g,"'");for(const k in VOA_ART)if(n(k)===n(t))return VOA_ART[k];return ''}
+function bakedLinks(r,e){const L=[];
+  if(/^voa/.test(r.id)){const p=voaPath(e.t);if(p)L.push(['官方文稿（VOA 原文）','https://learningenglish.voanews.com'+p]);else L.push(['VOA 站内搜这篇','https://learningenglish.voanews.com/s?k='+encodeURIComponent(e.t.replace(/[‘’'"?:]/g,''))])}
+  const id=(e.u.match(/\/e\/([0-9a-f]{24})\//)||[])[1];
+  if(r.id==='luke'&&id&&EP_TL[id])L.push(['官方文稿（PDF）',EP_TL[id]]);
+  if(r.id==='levelup'&&id&&EP_L[id])L.push(['本集网页',EP_L[id]]);
+  if(r.id==='ted')L.push(['TED 官网找这篇（有逐字稿）','https://www.ted.com/search?q='+encodeURIComponent(e.t.split('|')[0].trim())]);
+  return L}
+function parseVTT(t){const out=[];const tm=x=>{const p=x.replace(',','.').split(':').map(Number);return p.length===3?p[0]*3600+p[1]*60+p[2]:p[0]*60+p[1]};
+  t.replace(/\r/g,'').split(/\n\s*\n/).forEach(b=>{const m=b.match(/((?:\d+:)?\d+:\d+[.,]\d+)\s*-->\s*((?:\d+:)?\d+:\d+[.,]\d+)/);if(!m)return;
+    const raw=b.slice(b.indexOf(m[0])+m[0].length).trim();if(!raw)return;const sp=(raw.match(/<v\s+([^>]+)>/)||[])[1]||'';
+    const tx=raw.replace(/<[^>]+>/g,'').replace(/\s+/g,' ').trim();if(tx)out.push({s:tm(m[1]),sp,t:tx})});
+  const L=[];for(const c of out){const last=L[L.length-1];
+    if(last&&last.sp===c.sp&&!/[.?!]["”']?$/.test(last.t)&&last.t.length<220)last.t+=' '+c.t;else L.push({s:c.s,sp:c.sp,t:c.t})}
+  return L}
+
+/* ================= 播放列表（不限时长，断点续听） ================= */
+const QN=12;
+function pools(){return RES.filter(r=>playable(r)&&r.list.length&&r.lv.includes(S.lv)&&(S.src==='all'||isCN(r)))}
+const heard=k=>(S.plays[k]&&S.plays[k].n)||(S.done[k]?1:0);
+function nextEpOf(r,exclude,ignoreDone,offset){
+  const L=r.list;const start=offset||0;
+  for(let k=0;k<L.length;k++){const e=L[(start+k)%L.length];const kk=key(r.id,e.u);
+    if(exclude.has(kk))continue;if(!ignoreDone&&heard(kk))continue;return e}
+  return null}
+function pickBatch(n,ex){
+  const P=pools();const order=P.slice();for(let i=order.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[order[i],order[j]]=[order[j],order[i]]}
+  const pick=ignoreDone=>{const q=[],x=new Set(ex);let progress=true;
+    while(q.length<n&&progress){progress=false;
+      for(const r of order){if(q.length>=n)break;
+        const off=(!r.seq&&!(r.feed&&r.feed.ord==='seq'))?Math.floor(Math.random()*Math.min(r.list.length,20)):0;
+        const e=nextEpOf(r,x,ignoreDone,q.some(y=>y.r===r.id)?0:off);
+        if(!e)continue;x.add(key(r.id,e.u));q.push({r:r.id,t:e.t,u:e.u,d:e.d});progress=true}}
+    return q};
+  let q=pick(false);if(!q.length)q=pick(true);return q}
+function buildQueue(skipKey){S.queue=pickBatch(QN,skipKey?[skipKey]:[]);S.qi=0;save()}
+function extendQueue(){const add=pickBatch(QN,S.queue.map(x=>key(x.r,x.u)));S.queue.push(...add);
+  if(S.qi>30){const cut=S.qi-20;S.queue.splice(0,cut);S.qi-=cut}save();return add.length}
+function cur(){return S.queue[S.qi]||null}
+function epSub(k,d){const h=S.plays[k];const n=heard(k);const p=S.pos[k];const out=[];
+  if(n)out.push('<span class="badge g">听过 '+n+' 遍</span>');
+  if(p>5&&d)out.push('<span class="badge b">听到 '+Math.min(99,Math.round(p/d*100))+'%</span>');else if(p>5)out.push('<span class="badge b">听到 '+fmt(p)+'</span>');
+  return out.join(' ')}
+function renderQueue(){
+  const box=$('queue');
+  if(!S.queue.length){box.innerHTML=`<div class="empty">${RES.some(r=>r.st==='loading')?'正在加载节目单集，稍等几秒…':'这个水平/音源下暂时没有可播的单集。<br>去「设置」换个音源或水平，或到资源库手动挑。'}</div>`;return}
+  const from=Math.max(0,S.qi-3);
+  box.innerHTML=S.queue.slice(from).map((x,j)=>{const k=from+j;const r=R(x.r);const kk=key(x.r,x.u);
+    return `<div class="cell qrow ${k===S.qi?'cur':''}"><div class="n" onclick="playAt(${k})">${k===S.qi?'<span style="color:var(--tint)">♪</span>':k-S.qi>0?k-S.qi:'·'}</div><div class="m" onclick="playAt(${k})"><div class="t">${esc(x.t)}</div><div class="s">${r?esc(r.n):''}${x.d?' · '+Math.max(1,Math.round(x.d/60))+' 分钟':''} ${epSub(kk,x.d)}</div></div><button class="x" onclick="removeAt(${k})" aria-label="移除">✕</button></div>`}).join('');
+}
+function removeAt(k){if(k===S.qi){toast('正在播放的这条不能移除');return}autoQ=false;S.queue.splice(k,1);if(k<S.qi)S.qi--;save();renderQueue()}
+function reshuffle(){const wasPlaying=!au.paused;autoQ=false;const c=cur();
+  const keep=S.queue.slice(0,S.qi+1);const add=pickBatch(QN,keep.map(x=>key(x.r,x.u)));
+  if(!add.length){toast('暂时没有可换的单集');return}
+  S.queue=keep.concat(add);save();renderQueue();toast('已换一批（当前这条继续播）');if(!c){loadCur(wasPlaying)}}
+
+/* ================= 原文 / 字幕（播放页内） ================= */
+let txTok='',txCues=null,txIdx=-1,txTouch=0;
+function setPane(v){S.pane=v;save();document.querySelectorAll('#paneSeg button').forEach(b=>b.classList.toggle('on',b.dataset.v===v));
+  $('paneTx').style.display=v==='tx'?'':'none';$('paneQ').style.display=v==='q'?'':'none';$('paneWrap').scrollTop=0;
+  if(v==='q')renderQueue();else syncCue(true)}
+function linkBtns(L){return L.length?'<div class="grp" style="margin:14px 4px 0">原文 / 文稿链接</div><div class="lks">'+L.map(x=>lk(x[0],x[1],/官方/.test(x[0])?'pri':'')).join('')+'</div>':''}
+async function renderTx(){const c=cur();const body=$('txBody');
+  if(!c){txTok='';txCues=null;body.innerHTML='<div class="empty">播放后，这里会显示这一集的原文或字幕。</div>';return}
+  const r=R(c.r);const tok=key(c.r,c.u);if(tok===txTok)return;txTok=tok;
+  txCues=null;txIdx=-1;$('followBtn').style.display='none';const k=txKind(r);const info=TXI[r.id]||[];
+  const e=r.list.find(x=>x.u===c.u)||c;
+  const note='<div class="txn"><b>'+TXTAG[k][1]+'</b> · '+esc(info[1]||TXNONE)+'</div>';
+  body.innerHTML=note+'<div class="txcard sub">正在读取这一集的文稿…</div>';if(S.pane==='tx')$('paneWrap').scrollTop=0;
+  let L=bakedLinks(r,e),h='';
+  if(r.feed){const got=await feedDesc(r,c.u);if(txTok!==tok)return;if(got===null)L.push(['','#']);h=got||'';
+    const tl=txLinkFrom(h);if(tl)L.unshift([k==='paid'?'文稿链接（要会员）':'官方文稿',tl]);
+    if(e.l&&e.l!==tl&&!/^https?:\/\/[^/]+\/?$/.test(e.l)&&!/ads\.txt/.test(e.l))L.push([(!tl&&k==='page'&&!/bbc\.co\.uk\/programmes/.test(e.l))?'官方文稿（本集网页）':'本集网页',e.l])}
+  L.push(['搜这集原文',BING(c.t)]);
+  const failed=L.some(x=>x[1]==='#');const links=linkBtns(L.filter(x=>x[1]!=='#'));
+  const vt=(r.list.find(x=>x.u===c.u)||{}).vt;
+  if(vt){try{const t=await fetch(vt).then(x=>{if(!x.ok)throw 0;return x.text()});if(txTok!==tok)return;const cues=parseVTT(t);
+    if(cues.length){txCues=cues;body.innerHTML=note+'<div class="txcard" id="cues">'+cues.map((q,i)=>'<button class="cue" onclick="cueGo('+i+')"><i>'+fmt(q.s)+'</i>'+(q.sp&&(i===0||cues[i-1].sp!==q.sp)?'<b>'+esc(q.sp.replace(/^Speaker\s*/i,'说话人 '))+'：</b>':'')+esc(q.t)+'</button>').join('')+'</div>'+links;txTouch=0;syncCue(true);return}}catch(err){}
+    if(txTok!==tok)return}
+  const text=htmlText(h);let html=note;
+  if(text&&text.length>40){const lbl=(k==='full')?'文稿':(k==='part'?'部分原文':'本集简介（不是逐字稿）');
+    html+='<div class="grp" style="margin:0 4px 6px">'+lbl+'</div><div class="txcard">'+text.split('\n').map(p=>'<p class="txp">'+esc(p)+'</p>').join('')+'</div>'}
+  else html+='<div class="txcard sub">'+(failed?'这一集的文字没读取到（多半是网络问题，没开加速器的话国外节目读不到）。切到下一条再切回来会重试；下面的链接照样能用。':'这一集没有可显示的文字。')+'</div>';
+  body.innerHTML=html+links}
+function cueGo(i){if(!txCues)return;const c=cur();
+  if(!au.getAttribute('src')||loadedKey!==key(c.r,c.u)){pendingSeek=txCues[i].s;loadCur(true);return}
+  au.currentTime=txCues[i].s;txTouch=0;if(au.paused)toggle();syncCue(true)}
+function syncCue(force){if(!txCues||S.pane!=='tx')return;const t=au.currentTime+0.3;let lo=0,hi=txCues.length-1,i=-1;
+  while(lo<=hi){const m=(lo+hi)>>1;if(txCues[m].s<=t){i=m;lo=m+1}else hi=m-1}
+  if(i===txIdx&&!force)return;const box=$('cues');if(!box)return;
+  if(txIdx>=0&&box.children[txIdx])box.children[txIdx].classList.remove('on');txIdx=i;
+  const el=box.children[i];if(!el)return;el.classList.add('on');
+  const w=$('paneWrap');const following=Date.now()-txTouch>8000;
+  $('followBtn').style.display=following?'none':'block';
+  if(following){const top=el.offsetTop-w.clientHeight/2+el.offsetHeight/2;w.scrollTo({top:Math.max(0,top),behavior:force?'auto':'smooth'})}}
+function refollow(){txTouch=0;syncCue(true)}
+['touchmove','wheel'].forEach(ev=>$('paneWrap').addEventListener(ev,()=>{if(txCues&&S.pane==='tx'){txTouch=Date.now();$('followBtn').style.display='block'}},{passive:true}));
+
+/* ================= 播放器 ================= */
+const secureUrl=u=>location.protocol==='https:'?u.replace(/^http:\/\//,'https://').replace('/proto/http/','/proto/https/'):u;
+const au=$('au');let lastT=0,errCount=0,loadedKey='',errTimer=null,autoQ=false,counted=false,pendingSeek=null;
+const IC={play:'<svg viewBox="0 0 24 24"><path d="M8 5.1v13.8c0 .8.9 1.3 1.6.8l10.3-6.9a1 1 0 0 0 0-1.6L9.6 4.3C8.9 3.8 8 4.3 8 5.1z"/></svg>',pause:'<svg viewBox="0 0 24 24"><rect x="6" y="5" width="4" height="14" rx="1"/><rect x="14" y="5" width="4" height="14" rx="1"/></svg>'};
+function setPP(p){$('playBtn').innerHTML=p?IC.pause:IC.play}
+const ART=['#5856D6,#007AFF','#FF2D55,#FF9500','#34C759,#30B0C7','#AF52DE,#5856D6','#FF9500,#FFCC00','#007AFF,#5AC8FA','#FF3B30,#FF2D55','#30B0C7,#34C759'];
+function setBar(t,d){const p=d?Math.min(100,t/d*100):0;$('barI').style.width=p+'%';$('barK').style.left=p+'%'}
+function showCur(){const c=cur();const r=c&&R(c.r);const k=c?key(c.r,c.u):'';
+  if(c&&loadedKey!==k){const p=S.pos[k]||0;$('tCur').textContent=fmt(p);$('tDur').textContent=c.d?fmt(c.d):'0:00';setBar(p,c.d)}
+  $('npSrc').textContent=r?r.n:'磨耳朵';$('npTitle').textContent=c?c.t:'点播放开始';
+  const a=$('art');a.textContent=r?(r.en||r.n).replace(/^the\s+/i,'').charAt(0).toUpperCase():'耳';a.style.background='linear-gradient(135deg,'+(r?ART[parseInt(hash(r.id),36)%ART.length]:ART[0])+')';
+  $('npMeta').innerHTML=c?[txKind(r)?'<span class="badge '+TXTAG[txKind(r)][0]+'">'+TXTAG[txKind(r)][1]+'</span>':'',isCN(r)?'<span class="badge">国内直连</span>':'',heard(k)?'<span class="badge g">听过 '+heard(k)+' 遍</span>':''].join(' '):'';
+  const p=c?S.pos[k]:0;const rs=$('resume');
+  if(c&&loadedKey!==k&&p>5){rs.style.display='block';rs.textContent='上次听到 '+fmt(p)+'，点 ▶ 接着听'}else rs.style.display='none';
+  renderTx()}
+function loadCur(autoplay){
+  clearTimeout(errTimer);if(autoplay)userStarted=true;
+  const c=cur();loadedKey='';counted=false;showCur();if(S.pane==='q')renderQueue();
+  if(!c){au.removeAttribute('src');au.load();return}
+  const k=key(c.r,c.u);loadedKey=k;lastT=0;$('resume').style.display='none';
+  au.src=secureUrl(c.u);au.playbackRate=S.rate;
+  const p=pendingSeek!=null?pendingSeek:S.pos[k];pendingSeek=null;
+  au.onloadedmetadata=()=>{if(p&&au.duration&&p<au.duration-5)au.currentTime=p;au.playbackRate=S.rate;updPos()};
+  if('mediaSession' in navigator){try{navigator.mediaSession.metadata=new MediaMetadata({title:c.t,artist:R(c.r).n,album:'磨耳朵'})}catch(e){}}
+  if(autoplay){const pr=au.play();if(pr)pr.catch(()=>{})}
+}
+function toggle(){
+  if(!S.queue.length){buildQueue();if(!S.queue.length){toast(RES.some(r=>r.st==='loading')?'节目还在加载，稍等几秒再点':'当前设置下没有可播的单集，去「设置」换个音源或水平');renderQueue();return}}
+  userStarted=true;
+  const c=cur();if(!au.getAttribute('src')||loadedKey!==key(c.r,c.u)||au.error){if(au.error&&loadedKey===key(c.r,c.u)){next();return}loadCur(true);return}
+  if(au.paused){const pr=au.play();if(pr)pr.catch(()=>toast('这条暂时播放不了，试试下一条'))}else au.pause();
+}
+function next(){
+  if(!S.queue.length)return;
+  if(S.qi>=S.queue.length-1){if(!extendQueue()){const c=cur();buildQueue(c?key(c.r,c.u):'');if(!S.queue.length){au.pause();return}loadCur(true);return}}
+  S.qi++;save();loadCur(true)}
+function prev(){if(au.currentTime>8){au.currentTime=0;return}if(S.qi>0){S.qi--;save();loadCur(true)}else{au.currentTime=0}}
+function playAt(k){if(k===S.qi&&au.getAttribute('src')&&loadedKey===key(S.queue[k].r,S.queue[k].u)){toggle();return}S.qi=k;save();loadCur(true)}
+function seek(d){if(au.duration&&isFinite(au.duration))au.currentTime=Math.max(0,Math.min(au.duration-1,au.currentTime+d))}
+function cycleRate(){const L=[0.75,0.9,1,1.1,1.25,1.5];let i=L.indexOf(S.rate);S.rate=L[(i+1)%L.length];au.playbackRate=S.rate;renderRate();save();toast('倍速 '+S.rate+'×')}
+function renderRate(){$('rateB').textContent=String(S.rate)}
+function toggleRepeat(){S.repeat=S.repeat?0:1;save();renderRepeat();toast(S.repeat?'单集循环：这一条会反复播放':'已关闭单集循环')}
+function renderRepeat(){$('repBtn').classList.toggle('on',!!S.repeat)}
+function updPos(){try{if('mediaSession' in navigator&&navigator.mediaSession.setPositionState&&au.duration&&isFinite(au.duration))navigator.mediaSession.setPositionState({duration:au.duration,playbackRate:au.playbackRate,position:Math.min(au.currentTime,au.duration)})}catch(e){}}
+function touchPlay(){const c=cur();if(!c||loadedKey!==key(c.r,c.u))return;const k=loadedKey;const h=S.plays[k]||(S.plays[k]={r:c.r,t:c.t,u:c.u,d:c.d,n:S.done[k]?1:0});h.last=Date.now();if(au.duration&&isFinite(au.duration))h.d=Math.round(au.duration)}
+function countOne(){const c=cur();if(!c||counted||loadedKey!==key(c.r,c.u))return;counted=true;touchPlay();const k=loadedKey;S.plays[k].n=(S.plays[k].n||0)+1;S.done[k]=1;save();renderStat();showCur()}
+au.addEventListener('play',()=>setPP(true));
+au.addEventListener('playing',()=>{errCount=0;touchPlay();save()});
+au.addEventListener('pause',()=>{setPP(false);save()});
+let saveTick=0;
+au.addEventListener('timeupdate',()=>{
+  const c=cur();if(!c||loadedKey!==key(c.r,c.u))return;
+  setBar(au.currentTime,au.duration);
+  $('tCur').textContent=fmt(au.currentTime);$('tDur').textContent=fmt(au.duration);if(txCues)syncCue();
+  const now=au.currentTime,dt=now-lastT;lastT=now;
+  if(!au.paused&&dt>0&&dt<2){const d=today();S.log[d]=(S.log[d]||0)+dt;S.total+=dt}
+  if(au.duration&&isFinite(au.duration)){const f=now/au.duration;if(!counted&&f>=0.9)countOne();else if(counted&&f<0.05)counted=false}
+  S.pos[loadedKey]=now;
+  if(++saveTick%16===0){if(S.plays[loadedKey])S.plays[loadedKey].last=Date.now();save();renderStat();updPos()}
+});
+au.addEventListener('ended',()=>{
+  const c=cur();if(c){countOne();delete S.pos[key(c.r,c.u)];save()}
+  if(S.repeat){counted=false;au.currentTime=0;au.play().catch(()=>{});return}
+  next();
+});
+au.addEventListener('error',()=>{
+  if(!au.getAttribute('src'))return;errCount++;
+  if(errCount>=4){toast('连续几条都打不开：没开加速器的话，到「设置」把音源切到“只用国内”',5000);au.pause();errCount=0;return}
+  toast('这条打不开，跳到下一条');const bad=loadedKey;clearTimeout(errTimer);errTimer=setTimeout(()=>{if(loadedKey===bad)next()},900);
+});
+(()=>{const b=$('bar');let drag=false;
+  const f=e=>{const r=b.getBoundingClientRect();const x=Math.max(0,Math.min(1,(e.clientX-r.left)/r.width));if(au.duration&&isFinite(au.duration)){au.currentTime=x*au.duration;setBar(x,1)}};
+  b.addEventListener('pointerdown',e=>{drag=true;try{b.setPointerCapture(e.pointerId)}catch(_){}f(e)});
+  b.addEventListener('pointermove',e=>{if(drag)f(e)});
+  const end=()=>{drag=false};b.addEventListener('pointerup',end);b.addEventListener('pointercancel',end);})();
+if('mediaSession' in navigator){const m=navigator.mediaSession;const h=(a,f)=>{try{m.setActionHandler(a,f)}catch(e){}};
+  h('play',()=>{if(au.paused)toggle()});h('pause',()=>au.pause());h('nexttrack',()=>next());h('previoustrack',()=>prev());
+  h('seekbackward',()=>seek(-10));h('seekforward',()=>seek(15));h('seekto',d=>{if(d&&d.seekTime!=null)au.currentTime=d.seekTime})}
+document.addEventListener('visibilitychange',()=>save());
+
+/* ================= 资源库 ================= */
+let fType='全部',fLv=0,curPage='play',openEps={};
+const TYPE_CHIPS=['全部','App内连播','国内直连','有字幕/文稿',...TYPES];
+function renderFilters(){
+  $('fType').innerHTML=TYPE_CHIPS.map(t=>`<button class="chip ${t===fType?'on':''}" onclick="fType='${t}';renderFilters();renderLib()">${t}</button>`).join('');
+  $('fLv').innerHTML=[[0,'全部水平'],...LEVELS.map(l=>[l.id,l.name])].map(([v,n])=>`<button class="chip ${v===fLv?'on':''}" onclick="fLv=${v};renderFilters();renderLib()">${n}</button>`).join('');
+}
+function lk(name,url,cls){
+  if(url.startsWith('copy:'))return `<button class="lk cn" onclick="copyKw(this.dataset.k,this.dataset.a)" data-k="${esc(url.slice(5))}" data-a="${esc(name)}">${esc(name)} ⧉</button>`;
+  return `<a class="lk ${cls||''}" href="${esc(url)}" target="_blank" rel="noopener noreferrer">${esc(name)} ↗</a>`}
+function copyKw(k,app){
+  const fallback=()=>{try{const ta=document.createElement('textarea');ta.value=k;ta.style.position='fixed';ta.style.opacity='0';document.body.appendChild(ta);ta.select();document.execCommand('copy');ta.remove();toast(`已复制“${k}”，打开${app} App 粘贴搜索`)}catch(e){toast(`在${app} App 里搜：${k}`,4000)}};
+  try{if(navigator.clipboard&&window.isSecureContext)navigator.clipboard.writeText(k).then(()=>toast(`已复制“${k}”，打开${app} App 粘贴搜索`),fallback);else fallback()}catch(e){fallback()}}
+let libT=null;function renderLibSoon(){clearTimeout(libT);libT=setTimeout(renderLib,400)}
+function stLine(r){
+  if(!playable(r))return '';
+  if(r.st==='ok')return `<div class="st ok">已加载 ${r.list.length} 集，可在 App 内连播${isCN(r)?'（国内直连）':'（需能访问外网）'}</div>`;
+  if(r.st==='loading'||r.st==='wait')return `<div class="st">正在加载单集…</div>`;
+  return `<div class="st bad">暂时加载不了${isCN(r)?'，检查一下网络':'，多半是没开加速器'}；可以先用下面的国内链接</div>`}
+function renderLib(){
+  const q=$('q').value.trim().toLowerCase();
+  const list=RES.filter(r=>{
+    if(fType==='App内连播'&&!playable(r))return false;
+    if(fType==='国内直连'&&!isCN(r))return false;
+    if(fType==='有字幕/文稿'&&!['sync','full','part','page'].includes(txKind(r)))return false;
+    if(TYPES.includes(fType)&&r.type!==fType)return false;
+    if(fLv&&!r.lv.includes(fLv))return false;
+    if(q&&!(r.n+r.en+r.intro+r.type+r.how).toLowerCase().includes(q))return false;return true});
+  $('libSub').textContent=`${RES.length} 个节目 · ${RES.filter(r=>r.type!=='视频').length} 个音频、${RES.filter(r=>r.type==='视频').length} 个视频`;
+  $('lib').innerHTML=list.map(r=>{
+    const hn=playable(r)&&r.list?r.list.filter(e=>heard(key(r.id,e.u))).length:0;
+    const eps=openEps[r.id]&&r.list&&r.list.length?`<div class="eplist">${r.list.slice(0,80).map((e,i)=>{const kk=key(r.id,e.u);return `<button class="cell" onclick="playEp('${r.id}',${i})"><div class="m"><div class="t">${esc(e.t)}</div><div class="s">${e.d?Math.max(1,Math.round(e.d/60))+' 分钟 ':''}${epSub(kk,e.d)}</div></div></button>`}).join('')}</div>`:'';
+    return `<div class="res">
+    <h3>${esc(r.n)}</h3><div class="en">${esc(r.en)}</div>
+    <div class="tags"><span class="badge">${r.type==='视频'?'视频':'音频'} · ${r.type}</span><span class="badge">${r.lv.map(x=>'L'+x).join(' ')}</span><span class="badge">${esc(r.len)}</span>${playable(r)?'<span class="badge b">App内连播</span>':''}${isCN(r)?'<span class="badge g">国内直连</span>':''}${txKind(r)?'<span class="badge '+TXTAG[txKind(r)][0]+'">'+TXTAG[txKind(r)][1]+'</span>':''}${hn?'<span class="badge g">已听 '+hn+' 集</span>':''}</div>
+    <p>${esc(r.intro)}</p><div class="how">怎么用：${esc(r.how)}</div>${txKind(r)?'<div class="how">字幕/文稿：'+esc((TXI[r.id]||[])[1]||TXNONE)+'</div>':''}
+    ${stLine(r)}
+    ${playable(r)&&r.list.length?`<div class="acts"><button class="pri" onclick="playNow('${r.id}')">▶ 播放</button><button onclick="addToQueue('${r.id}')">＋ 排到下一条</button><button onclick="openEps['${r.id}']=!openEps['${r.id}'];renderLib()">${openEps[r.id]?'收起单集':'全部单集'}</button></div>`:''}
+    ${eps}
+    ${r.cnl&&r.cnl.length?`<div class="grp">国内能直接打开</div><div class="lks">${r.cnl.map(x=>lk(x[0],x[1],'cn')).join('')}</div>`:''}
+    ${r.out&&r.out.length?`<div class="grp">国外原版（可能需要加速器）</div><div class="lks">${r.out.map(x=>lk(x[0],x[1])).join('')}</div>`:''}
+  </div>`}).join('')||'<div class="empty">没有找到，换个词或筛选试试</div>';
+}
+function epItem(r,e){return {r:r.id,t:e.t,u:e.u,d:e.d}}
+function insertNext(items){const at=S.queue.length?S.qi+1:0;S.queue.splice(at,0,...items);return at}
+function jumpOrInsert(r,e){const k=key(r.id,e.u);const idx=S.queue.findIndex(x=>key(x.r,x.u)===k);S.qi=idx>=0?idx:insertNext([epItem(r,e)]);autoQ=false;save();loadCur(true);go('play')}
+function playNow(id){const r=R(id);const e=nextEpOf(r,new Set(),false,0)||r.list[0];jumpOrInsert(r,e);toast('开始播放：'+r.n)}
+function playEp(id,i){const r=R(id);jumpOrInsert(r,r.list[i])}
+function addToQueue(id){const r=R(id);const ex=new Set(S.queue.map(x=>key(x.r,x.u)));const add=[];
+  for(let n=0;n<3;n++){const e=nextEpOf(r,ex,false,0);if(!e)break;ex.add(key(r.id,e.u));add.push(epItem(r,e))}
+  if(!add.length){toast('这个节目的单集都在列表里或已听过');return}
+  insertNext(add);autoQ=false;save();renderQueue();if(!au.getAttribute('src'))showCur();toast(`已把 ${add.length} 集排在下一条`)}
+
+/* ================= 记录 ================= */
+let recMode='recent';
+function setRec(v){recMode=v;document.querySelectorAll('#recSeg button').forEach(b=>b.classList.toggle('on',b.dataset.v===v));renderRec()}
+const dstr=ts=>{if(!ts)return '';const d=new Date(ts),n=new Date();const sd=d.toDateString()===n.toDateString();const y=new Date(n-864e5).toDateString()===d.toDateString();
+  const hm=String(d.getHours()).padStart(2,'0')+':'+String(d.getMinutes()).padStart(2,'0');return sd?'今天 '+hm:y?'昨天 '+hm:(d.getMonth()+1)+'月'+d.getDate()+'日'};
+function renderRec(){
+  const box=$('recList');const H=Object.entries(S.plays).filter(([k,h])=>h&&h.t&&R(h.r));
+  if(!H.length){box.innerHTML='<div class="group"><div class="empty">还没有收听记录。<br>听过的每一条都会记在这里：听过几遍、上次什么时候听、听到哪儿了。</div></div>';return}
+  if(recMode==='show'){const g={};H.forEach(([k,h])=>{const x=g[h.r]||(g[h.r]={eps:0,n:0,last:0});x.eps++;x.n+=h.n||0;x.last=Math.max(x.last,h.last||0)});
+    box.innerHTML='<div class="group">'+Object.entries(g).sort((a,b)=>b[1].last-a[1].last).map(([id,x])=>`<button class="cell" onclick="playNow('${id}')"><div class="m"><div class="t">${esc(R(id).n)}</div><div class="s">听过 ${x.eps} 集 · 听完共 ${x.n} 遍 · ${dstr(x.last)}</div></div><span class="chev">›</span></button>`).join('')+'</div>';return}
+  let L=H.slice();if(recMode==='most')L=L.filter(([k,h])=>h.n>0).sort((a,b)=>(b[1].n-a[1].n)||((b[1].last||0)-(a[1].last||0)));else L.sort((a,b)=>(b[1].last||0)-(a[1].last||0));
+  L=L.slice(0,150);
+  if(!L.length){box.innerHTML='<div class="group"><div class="empty">还没有听完过一整条。<br>一条听到 90% 以上算听完一遍。</div></div>';return}
+  box.innerHTML='<div class="group">'+L.map(([k,h])=>{const p=S.pos[k]||0;const d=h.d||0;
+    return `<button class="cell" onclick="playHist('${k}')"><div class="m"><div class="t">${esc(h.t)}</div><div class="s">${esc(R(h.r).n)} · ${dstr(h.last)}</div><div class="s" style="margin-top:4px">${h.n?'<span class="badge g">听完 '+h.n+' 遍</span>':'<span class="badge">还没听完</span>'} ${p>5?'<span class="badge b">听到 '+fmt(p)+(d?' / '+fmt(d):'')+'</span>':''}</div>${p>5&&d?'<div class="prog"><i style="width:'+Math.min(100,p/d*100)+'%"></i></div>':''}</div><span class="chev">›</span></button>`}).join('')+'</div>';
+}
+function playHist(k){const h=S.plays[k];if(!h)return;const r=R(h.r);if(!r)return;jumpOrInsert(r,{t:h.t,u:h.u,d:h.d})}
+
+
+/* ================= 记录备份（导出 / 导入文件） ================= */
+const dname=()=>{const d=new Date();return d.getFullYear()+String(d.getMonth()+1).padStart(2,'0')+String(d.getDate()).padStart(2,'0')+'-'+String(d.getHours()).padStart(2,'0')+String(d.getMinutes()).padStart(2,'0')};
+function exportRec(){save();
+  const data={app:'磨耳朵',kind:'收听记录',ver:3,exportedAt:new Date().toISOString(),state:S};
+  const txt=JSON.stringify(data);const name='moerduo-records-'+dname()+'.json';
+  const blob=new Blob([txt],{type:'application/json'});
+  const done=()=>{S.lastBackup=Date.now();save();renderBk();toast('已导出：'+name+'（一般在“下载”文件夹）',4500)};
+  try{const f=new File([blob],name,{type:'application/json'});
+    if(navigator.canShare&&navigator.canShare({files:[f]})&&/iPhone|iPad/i.test(navigator.userAgent)){navigator.share({files:[f],title:name}).then(done,()=>{});return}}catch(e){}
+  try{const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=name;document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},4000);done()}
+  catch(e){toast('导出失败，换个浏览器（比如 Chrome）再试',4000)}}
+function mergeState(o){let added=0;
+  const P=o.plays||{};for(const k in P){const a=S.plays[k],b=P[k];if(!b||!b.t)continue;
+    if(!a){S.plays[k]=b;added++}else{a.n=Math.max(a.n||0,b.n||0);if((b.last||0)>(a.last||0)){a.last=b.last}}}
+  for(const k in (o.done||{}))S.done[k]=1;
+  const pos=o.pos||{};for(const k in pos){const pa=S.plays[k],pb=P[k];if(S.pos[k]==null||((pb&&pb.last||0)>=(pa&&pa.last||0)))S.pos[k]=pos[k]}
+  const L=o.log||{};for(const d in L)S.log[d]=Math.max(S.log[d]||0,L[d]||0);
+  S.total=Math.max(S.total||0,o.total||0);
+  if((!S.queue.length||autoQ)&&Array.isArray(o.queue)&&o.queue.length){S.queue=o.queue;S.qi=Math.min(o.qi||0,o.queue.length-1);autoQ=false}
+  ['lv','src','rate','repeat'].forEach(k=>{if(o[k]!=null&&!Object.keys(S.plays).length)S[k]=o[k]});
+  return added}
+function importRec(inp){const f=inp.files&&inp.files[0];inp.value='';if(!f)return;
+  const rd=new FileReader();rd.onload=()=>{let o;try{o=JSON.parse(rd.result)}catch(e){toast('这个文件读不了，确认是导出的 .json 记录文件',4000);return}
+    const st=o&&o.state;if(!st||o.app!=='磨耳朵'){toast('这不是磨耳朵的记录文件',4000);return}
+    const was=!au.paused;const n=mergeState(st);S.lastBackup=Math.max(S.lastBackup||0,Date.parse(o.exportedAt)||0);save();
+    renderAll();if(!was)loadCur(false);toast('导入完成：合并了 '+Object.keys(st.plays||{}).length+' 条记录（新增 '+n+' 条）',4500)};
+  rd.onerror=()=>toast('文件读取失败',3000);rd.readAsText(f)}
+function renderBk(){const t=S.lastBackup;const has=Object.keys(S.plays).length;
+  $('bkInfo').textContent=t?'上次导出：'+dstr(t):'还没导出过';
+  const days=t?Math.floor((Date.now()-t)/864e5):null;const b=$('bkBanner');
+  if(has>=5&&(days===null||days>=7))b.innerHTML='<div class="banner"><div class="m">'+(days===null?'记录还没备份过。':'已经 '+days+' 天没备份记录了。')+'换手机或清理浏览器会丢，导出一份放进 App 文件夹更稳。</div><button onclick="exportRec()">导出</button></div>';
+  else b.innerHTML=''}
+
+/* ================= 设置 ================= */
+function renderMe(){
+  $('lvList').innerHTML=LEVELS.map(l=>`<button class="cell" onclick="setOpt('lv',${l.id})"><div class="m"><div class="t">${l.name}</div><div class="s">${l.d}</div></div>${l.id===S.lv?'<span class="chk">✓</span>':''}</button>`).join('');
+  $('srcList').innerHTML=[['all','国内 + 国外','需要能访问外网（开了加速器）'],['cn','只用国内','只放喜马拉雅上能直连的节目']].map(([v,n,d])=>`<button class="cell" onclick="setOpt('src','${v}')"><div class="m"><div class="t">${n}</div><div class="s">${d}</div></div>${v===S.src?'<span class="chk">✓</span>':''}</button>`).join('');
+}
+function setOpt(k,v){if(S[k]===v)return;S[k]=v;const wasPlaying=!au.paused;
+  const keep=S.queue.slice(0,S.qi+1);S.queue=keep.concat(pickBatch(QN,keep.map(x=>key(x.r,x.u))));if(!keep.length)S.qi=0;
+  autoQ=false;save();renderAll();if(!keep.length)loadCur(wasPlaying);toast('已按新设置重排后面的播放列表')}
+function resetAll(){if(!confirm('清空所有收听记录、进度和播放列表？（节目和设置保留）\n建议先“导出记录到文件”。'))return;au.pause();S.pos={};S.done={};S.plays={};S.log={};S.total=0;S.queue=[];S.qi=0;S.lastBackup=0;buildQueue();save();renderAll();loadCur(false);toast('已清空')}
+function renderStat(){renderBk();$('sToday').textContent=Math.round((S.log[today()]||0)/60);$('sTotal').textContent=(S.total/3600).toFixed(1);$('sEp').textContent=Object.values(S.plays).reduce((a,h)=>a+(h.n||0),0);if(curPage==='rec')renderRec()}
+function renderAll(){renderRate();renderRepeat();setPP(!au.paused);renderQueue();renderMe();renderStat();renderFilters();renderLib();renderLoadNote();showCur()}
+function go(p){curPage=p;document.querySelectorAll('.page').forEach(e=>e.classList.toggle('on',e.id==='p-'+p));document.querySelectorAll('.tabs button').forEach(b=>b.classList.toggle('on',b.dataset.p===p));
+  if(p==='lib')renderLib();if(p==='rec')renderRec();if(p==='play'){if(S.pane==='q')renderQueue();syncCue(true)}scrollTo(0,0)}
+
+/* ================= 启动 ================= */
+if(!S.queue.length){buildQueue();autoQ=true}
+if(S.qi>=S.queue.length)S.qi=0;
+setPane(S.pane==='q'?'q':'tx');
+renderAll();
+refreshAll(false);
+window.addEventListener('pagehide',save);
+if('serviceWorker' in navigator&&location.protocol==='https:')navigator.serviceWorker.register('sw.js').catch(()=>{});
+</script>
+</body>
+</html>
